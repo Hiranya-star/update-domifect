@@ -33,8 +33,9 @@
       </div>
       
       <nav class="sidebar-menu">
-        <a href="#dashboard" class="menu-item active">📊 Dashboard Utama</a>
-        <a href="#section-task" class="menu-item">📝 Tambah Tugas & Guru</a>
+        <a href="#section-profile" class="menu-item active">👤 Profil & Beban Mental</a>
+        <a href="#section-task" class="menu-item">📝 Tambah Tugas & Teror</a>
+        <a href="#section-active-tasks" class="menu-item">📋 Daftar Tugas Aktif</a>
         <a href="#section-simulator" class="menu-item">🔄 Simulator Domino</a>
         <a href="#section-reverse" class="menu-item">📅 Jadwal Belajar Mundur</a>
         <a href="#section-focus" class="menu-item">⏱️ Mode Fokus</a>
@@ -60,7 +61,7 @@
       </header>
 
       <!-- 2. SECTION PROFIL SISWA & SKOR BEBAN MENTAL -->
-      <section class="grid-2">
+      <section class="grid-2" id="section-profile">
         
         <!-- Kartu Profil Siswa SMA/SMK -->
         <div class="card">
@@ -100,11 +101,12 @@
 
       </section>
 
-      <!-- 3. SECTION FORM TAMBAH TUGAS & NAMA GURU -->
+      <!-- 3. SECTION FORM TAMBAH TUGAS & NOTIFIKASI TEROR GURU -->
       <section class="card" id="section-task">
-        <h2>📝 Tambah Tugas, Praktikum, atau Proyek PKL</h2>
+        <h2>📝 Tambah Tugas, Praktikum, atau Proyek PKL & Teror Guru</h2>
+        <p class="subtext">Pilih karakter guru dan atur waktu pengerjaan untuk mengaktifkan notifikasi teror.</p>
+        
         <form id="taskForm" class="task-grid-form">
-          
           <input type="text" id="tTitle" placeholder="Nama Tugas / Laporan Bengkel" required />
           <input type="text" id="tSubject" placeholder="Mata Pelajaran / Bengkel" required />
           
@@ -151,7 +153,19 @@
         </form>
       </section>
 
-      <!-- 4. SECTION SIMULATOR DOMINO & MODE FOKUS -->
+      <!-- 4. SECTION DAFTAR TUGAS AKTIF & PENGAWASAN -->
+      <section class="card" id="section-active-tasks">
+        <div class="card-header">
+          <h2>📋 Daftar Tugas Aktif & Pengawasan Guru</h2>
+          <span id="stabilityIndex" class="badge">Indeks Stabilitas: 100%</span>
+        </div>
+        <p class="subtext">Daftar tugas yang sedang berjalan beserta status slack time dan tombol uji teror.</p>
+        <div id="taskList" class="task-list">
+          <p class="empty-state">Belum ada tugas. Semua data tersimpan lokal di perangkatmu.</p>
+        </div>
+      </section>
+
+      <!-- 5. SECTION SIMULATOR DOMINO & MODE FOKUS -->
       <section class="grid-2" id="section-simulator">
         
         <!-- Simulator Efek Domino -->
@@ -170,6 +184,7 @@
         <!-- Mode Fokus Kustom -->
         <div class="card" id="section-focus">
           <h2>⏱️ Mode Fokus Kustom</h2>
+          <p class="subtext">Atur durasi fokus belajarmu tanpa distraksi.</p>
           <div class="timer-display" id="timerDisplay">25:00</div>
           <div class="timer-controls">
             <input type="number" id="customMinutes" value="25" min="1" max="180" />
@@ -187,7 +202,7 @@
 
       </section>
 
-      <!-- 5. SECTION GENERATOR JADWAL BELAJAR MUNDUR (REVERSE STUDY PLANNER) -->
+      <!-- 6. SECTION GENERATOR JADWAL BELAJAR MUNDUR (REVERSE STUDY PLANNER) -->
       <section class="card" id="section-reverse">
         <div class="card-header">
           <h2>📅 Generator Jadwal Belajar Mundur (Reverse Study Planner)</h2>
@@ -231,17 +246,6 @@
         </div>
 
         <div id="reversePlanOutput" class="task-list" style="margin-top: 1.25rem;"></div>
-      </section>
-
-      <!-- 6. SECTION DAFTAR TUGAS & PENGAWASAN GURU -->
-      <section class="card">
-        <div class="card-header">
-          <h2>📋 Daftar Tugas & Pengawasan Guru</h2>
-          <span id="stabilityIndex" class="badge">Indeks Stabilitas: 100%</span>
-        </div>
-        <div id="taskList" class="task-list">
-          <p class="empty-state">Belum ada tugas. Semua data tersimpan lokal di perangkatmu.</p>
-        </div>
       </section>
 
     </main>
