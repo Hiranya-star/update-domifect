@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ef4444" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DOMINO" />
+  
+  <title>DOMINO - Anti-Procrastination & Domino Simulator</title>
+  
+  <!-- Manifest & PWA Assets -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- LAYOUT UTAMA DENGAN SIDEBAR -->
+  <!-- ========================================== -->
+  <div class="app-layout">
+    
+    <!-- 1. SIDEBAR NAVIGASI SAMPING -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo">🦉 DOMINO</span>
+        <span class="badge">SMA/SMK</span>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <a href="#dashboard" class="menu-item active">📊 Dashboard Utama</a>
+        <a href="#section-task" class="menu-item">📝 Tambah Tugas & Guru</a>
+        <a href="#section-simulator" class="menu-item">🔄 Simulator Domino</a>
+        <a href="#section-reverse" class="menu-item">📅 Jadwal Belajar Mundur</a>
+        <a href="#section-focus" class="menu-item">⏱️ Mode Fokus</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="notifPermBtn" class="btn btn-warning full-width">🔔 Aktifkan Teror</button>
+        <button id="installBtn" class="btn btn-primary full-width hidden">📲 Install App</button>
+        <button id="iosInstallHintBtn" class="btn btn-secondary full-width hidden">🍏 Cara Install iOS</button>
+        <button id="themeToggle" class="btn btn-secondary full-width">🌓 Ganti Tema</button>
+      </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- KONTEN UTAMA HALAMAN -->
+    <!-- ========================================== -->
+    <main class="main-content" id="dashboard">
+      
+      <!-- Header Ringkas Dashboard -->
+      <header class="content-header">
+        <h1>Dashboard Akademik & Teror</h1>
+        <p class="subtext">Sistem pengawasan tugas dengan karakter guru & efek domino berantai.</p>
+      </header>
+
+      <!-- 2. SECTION PROFIL SISWA & SKOR BEBAN MENTAL -->
+      <section class="grid-2">
+        
+        <!-- Kartu Profil Siswa SMA/SMK -->
+        <div class="card">
+          <div class="card-header">
+            <h2>👤 Profil Siswa</h2>
+            <button id="editProfileBtn" class="btn btn-sm">Edit Profil</button>
+          </div>
+          <div id="profileDisplay" class="profile-info">
+            <p class="empty-state">Belum ada data siswa. Klik "Edit Profil" untuk mengisi data SMA/SMK kamu.</p>
+          </div>
+          <form id="profileForm" class="hidden form-stack">
+            <input type="text" id="pName" placeholder="Nama Lengkap" required />
+            <input type="text" id="pSchool" placeholder="Nama Sekolah (misal: SMKN 1 / SMAN 2)" required />
+            <input type="text" id="pMajor" placeholder="Jenjang & Jurusan (misal: XII RPL / XI MIPA)" required />
+            <input type="number" id="pTarget" placeholder="Target Belajar Harian (Jam)" min="1" max="16" required />
+            <button type="submit" class="btn btn-primary">Simpan Profil</button>
+          </form>
+        </div>
+
+        <!-- Kartu Beban Mental & Panic Button -->
+        <div class="card">
+          <div class="card-header">
+            <h2>📊 Skor Beban Mental</h2>
+            <button id="panicBtn" class="btn btn-danger">🚨 PANIC BUTTON</button>
+          </div>
+          <div class="meter-container">
+            <div class="meter-bar">
+              <div id="mentalLoadFill" class="meter-fill" style="width: 0%;"></div>
+            </div>
+            <div class="meter-stats">
+              <span id="mentalLoadPercent">0%</span>
+              <span id="mentalLoadStatus">Aman Terkendali</span>
+            </div>
+          </div>
+          <div id="panicScheduleBox" class="panic-box hidden"></div>
+        </div>
+
+      </section>
+
+      <!-- 3. SECTION FORM TAMBAH TUGAS & NAMA GURU -->
+      <section class="card" id="section-task">
+        <h2>📝 Tambah Tugas, Praktikum, atau Proyek PKL</h2>
+        <form id="taskForm" class="task-grid-form">
+          
+          <input type="text" id="tTitle" placeholder="Nama Tugas / Laporan Bengkel" required />
+          <input type="text" id="tSubject" placeholder="Mata Pelajaran / Bengkel" required />
+          
+          <!-- Input Spesifik Nama Guru / Instruktur -->
+          <input type="text" id="tTeacherName" placeholder="Nama Guru / Instruktur (cth: Pak Budi)" required />
+
+          <!-- Pilihan Karakter Persona Guru -->
+          <select id="tPersona" required>
+            <option value="killer">🔥 Tegas / Killer</option>
+            <option value="sarkas">😏 Sarkas / Sindiran Halus</option>
+            <option value="disiplin">⏰ Disiplin / Perfeksionis</option>
+            <option value="ramah">🤝 Ramah tapi Menagih (Ala Duolingo)</option>
+            <option value="bengkel">🔧 Instruktur Bengkel / Lab (Khas SMK)</option>
+            <option value="misterius">👻 Misterius / Silent Killer</option>
+            <option value="motivator">📢 Ceramah Panjang / Motivator</option>
+            <option value="custom">💬 Custom Persona (Jargon Guru Sendiri)</option>
+          </select>
+
+          <input type="text" id="tCustomQuote" class="hidden" placeholder="Masukkan kalimat khas gurumu..." />
+
+          <div>
+            <label class="small-label">Mulai Pengerjaan (Time-Block)</label>
+            <input type="datetime-local" id="tStart" required />
+          </div>
+
+          <div>
+            <label class="small-label">Deadline Pengumpulan</label>
+            <input type="datetime-local" id="tDeadline" required />
+          </div>
+
+          <div>
+            <label class="small-label">Estimasi Durasi (Jam)</label>
+            <input type="number" id="tDuration" min="0.5" step="0.5" value="2" required />
+          </div>
+
+          <div>
+            <label class="small-label">Ketergantungan (Setelah Tugas)</label>
+            <select id="tDependency">
+              <option value="">-- Tidak Ada (Tugas Independen) --</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-span">+ Jadwalkan & Aktifkan Pengawasan</button>
+        </form>
+      </section>
+
+      <!-- 4. SECTION SIMULATOR DOMINO & MODE FOKUS -->
+      <section class="grid-2" id="section-simulator">
+        
+        <!-- Simulator Efek Domino -->
+        <div class="card">
+          <h2>🔄 Simulator Efek Domino</h2>
+          <p class="subtext">Geser simulasi keterlambatan untuk menghitung dampak berantai pada tugas-tugas berikutnya:</p>
+          <div class="slider-group">
+            <label for="delaySlider">Simulasi Telat Awal: <strong id="delayValue">+0 Jam</strong></label>
+            <input type="range" id="delaySlider" min="0" max="72" value="0" />
+          </div>
+          <div id="dominoImpactList" class="impact-list">
+            <p class="empty-state">Tambahkan minimal 1 tugas untuk menjalankan simulasi.</p>
+          </div>
+        </div>
+
+        <!-- Mode Fokus Kustom -->
+        <div class="card" id="section-focus">
+          <h2>⏱️ Mode Fokus Kustom</h2>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <input type="number" id="customMinutes" value="25" min="1" max="180" />
+            <span>menit</span>
+            <button id="startTimerBtn" class="btn btn-primary">Mulai</button>
+            <button id="resetTimerBtn" class="btn btn-secondary">Reset</button>
+          </div>
+          <div class="silent-toggle">
+            <label>
+              <input type="checkbox" id="silentModeToggle" />
+              🔕 Mode Alarm Senyap (Hanya Visual & Getar)
+            </label>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 5. SECTION GENERATOR JADWAL BELAJAR MUNDUR (REVERSE STUDY PLANNER) -->
+      <section class="card" id="section-reverse">
+        <div class="card-header">
+          <h2>📅 Generator Jadwal Belajar Mundur (Reverse Study Planner)</h2>
+          <span class="badge">Anti-SKS</span>
+        </div>
+        <p class="subtext">Masukkan tanggal ujian dan daftar bab. Sistem akan memecahnya menjadi target harian proporsional lengkap dengan hari istirahat.</p>
+
+        <form id="reverseForm" class="task-grid-form">
+          <input type="text" id="rExamName" placeholder="Nama Ujian / Mapel (cth: PAS Matematika)" required />
+          <div>
+            <label class="small-label">Tanggal Hari-H Ujian</label>
+            <input type="date" id="rExamDate" required />
+          </div>
+          <div>
+            <label class="small-label">Jeda Hari Istirahat / Review</label>
+            <select id="rRestInterval">
+              <option value="0">Tanpa Jeda (Fokus Penuh)</option>
+              <option value="3" selected>Istirahat tiap 3 hari belajar</option>
+              <option value="4">Istirahat tiap 4 hari belajar</option>
+            </select>
+          </div>
+        </form>
+
+        <div style="margin-top: 1rem;">
+          <label class="small-label">Daftar Bab / Materi yang Diujikan:</label>
+          <div id="chapterInputs" class="form-stack" style="margin-bottom: 0.75rem;">
+            <div class="chapter-row" style="display: grid; grid-template-columns: 2fr 1fr auto; gap: 0.5rem;">
+              <input type="text" class="chap-name" placeholder="Nama Bab (cth: Bab 1 - Limit Fungsi)" required />
+              <select class="chap-diff">
+                <option value="1">🟢 Mudah (Bobot 1x)</option>
+                <option value="2" selected>🟡 Sedang (Bobot 2x)</option>
+                <option value="3">🔴 Sulit (Bobot 3x)</option>
+              </select>
+              <button type="button" class="btn btn-secondary" onclick="this.parentElement.remove()">✕</button>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" id="addChapterBtn" class="btn btn-secondary">+ Tambah Bab Lain</button>
+            <button type="button" id="generateReverseBtn" class="btn btn-primary">⚡ Generate Jadwal Mundur</button>
+          </div>
+        </div>
+
+        <div id="reversePlanOutput" class="task-list" style="margin-top: 1.25rem;"></div>
+      </section>
+
+      <!-- 6. SECTION DAFTAR TUGAS & PENGAWASAN GURU -->
+      <section class="card">
+        <div class="card-header">
+          <h2>📋 Daftar Tugas & Pengawasan Guru</h2>
+          <span id="stabilityIndex" class="badge">Indeks Stabilitas: 100%</span>
+        </div>
+        <div id="taskList" class="task-list">
+          <p class="empty-state">Belum ada tugas. Semua data tersimpan lokal di perangkatmu.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOAST NOTIFIKASI DALAM APLIKASI -->
+  <!-- ========================================== -->
+  <div id="inAppToast" class="toast hidden"></div>
+
+  <!-- Skrip Logika Utama -->
+  <script src="app.js"></script>
+</body>
+</html>
