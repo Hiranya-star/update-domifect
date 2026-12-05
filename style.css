@@ -1,444 +1,476 @@
-/* ==========================================
-   1. VARIABEL TEMA (DARK & LIGHT MODE)
-   ========================================== */
 :root {
   --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-alt: #334155;
+  --bg-card: #1e293b;
+  --bg-sidebar: #0b1120;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
-  --danger: #ef4444;
-  --warning: #f59e0b;
+  --border: rgba(148, 163, 184, 0.18);
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --secondary: #334155;
   --success: #10b981;
-  --border: #334155;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --warning: #f59e0b;
+  --danger: #ef4444;
 }
 
 [data-theme="light"] {
   --bg: #f1f5f9;
-  --surface: #ffffff;
-  --surface-alt: #e2e8f0;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: #cbd5e1;
-  --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --border: rgba(15, 23, 42, 0.12);
+  --secondary: #e2e8f0;
 }
 
-/* ==========================================
-   2. RESET & DASAR HALAMAN
-   ========================================== */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background-color: var(--bg);
+  background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* ==========================================
-   3. LAYOUT UTAMA & SIDEBAR NAVIGASI
-   ========================================== */
-.app-layout {
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
   display: flex;
   min-height: 100vh;
 }
 
 .sidebar {
-  width: 260px;
-  background-color: var(--surface);
+  width: 250px;
+  background: var(--bg-sidebar);
   border-right: 1px solid var(--border);
+  padding: 20px 14px;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 1.1rem;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  z-index: 20;
-}
-
-.sidebar-brand {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1000;
 }
 
-.logo {
-  font-size: 1.35rem;
+.brand h1 {
+  font-size: 1.4rem;
   font-weight: 800;
+  color: var(--primary);
   letter-spacing: 0.5px;
 }
 
-.badge {
-  background-color: var(--surface-alt);
-  color: var(--text);
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
+.brand span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 2px;
 }
 
-.sidebar-menu {
+.nav-menu {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  flex-grow: 1;
+  gap: 6px;
+  margin-top: 20px;
+  flex: 1;
+  overflow-y: auto;
 }
 
-.menu-item {
-  display: block;
-  padding: 0.75rem 0.9rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  border-radius: 8px;
+.nav-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
+  padding: 11px 12px;
+  border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, color 0.15s;
+  touch-action: manipulation;
+  user-select: none;
 }
 
-.menu-item:hover,
-.menu-item.active {
-  background-color: var(--primary);
+.nav-item:hover {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.nav-item.active {
+  background: var(--primary);
   color: #ffffff;
 }
 
 .sidebar-footer {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding-top: 1.25rem;
+  gap: 8px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
 }
 
-/* ==========================================
-   4. KONTEN UTAMA & KARTU (CARDS)
-   ========================================== */
 .main-content {
-  flex-grow: 1;
-  padding: 2rem;
-  max-width: 1150px;
-  margin: 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  margin-left: 250px;
+  flex: 1;
+  padding: 18px 22px 90px;
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
-.content-header h1 {
-  font-size: 1.65rem;
-  font-weight: 800;
-  margin-bottom: 0.25rem;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
-}
-
-.card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.4rem;
-  box-shadow: var(--shadow);
-}
-
-.card-header {
+.topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
 }
 
-h2 {
-  font-size: 1.15rem;
+.desktop-title {
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
-.subtext,
-.empty-state {
-  color: var(--text-muted);
-  font-size: 0.9rem;
+.mobile-brand {
+  display: none;
 }
 
-/* ==========================================
-   5. TOMBOL & FORM INPUT
-   ========================================== */
+.mobile-only {
+  display: none;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 68px;
+    flex-direction: row;
+    padding: 4px 6px;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    z-index: 1100;
+  }
+  .brand, .sidebar-footer {
+    display: none;
+  }
+  .nav-menu {
+    flex-direction: row;
+    margin-top: 0;
+    gap: 2px;
+    justify-content: space-around;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .nav-item {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 4px;
+    font-size: 0.68rem;
+    gap: 2px;
+    text-align: center;
+    min-width: 44px;
+  }
+  .nav-item .badge, .nav-item .badge-soft {
+    display: none;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 14px 14px 88px;
+  }
+  .desktop-title {
+    display: none;
+  }
+  .mobile-brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-brand strong {
+    color: var(--primary);
+    font-size: 1.15rem;
+  }
+  .mobile-brand small {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+  }
+  .mobile-only {
+    display: inline-flex;
+  }
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card, .stability-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.stability-banner {
+  border-left: 5px solid var(--primary);
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--primary);
+}
+
+.stability-info h3 {
+  margin: 6px 0;
+  font-size: 1.15rem;
+}
+
+.hint {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 .btn {
-  padding: 0.6rem 1rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
   font-weight: 600;
-  font-size: 0.85rem;
   cursor: pointer;
-  transition: transform 0.1s ease, opacity 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 6px;
+  transition: background 0.15s, transform 0.1s;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
-.btn-primary { background-color: var(--primary); color: #ffffff; }
-.btn-primary:hover { background-color: var(--primary-hover); }
-.btn-danger { background-color: var(--danger); color: #ffffff; }
-.btn-warning { background-color: var(--warning); color: #0f172a; }
-.btn-secondary { background-color: var(--surface-alt); color: var(--text); }
-.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; background-color: var(--surface-alt); color: var(--text); }
-.full-width { width: 100%; }
-.hidden { display: none !important; }
+.btn-primary { background: var(--primary); color: #ffffff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--secondary); color: var(--text); }
+.btn-warning { background: var(--warning); color: #111827; }
+.btn-danger { background: var(--danger); color: #ffffff; }
+.btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
+.btn-block { width: 100%; }
 
-input,
-select {
-  width: 100%;
-  padding: 0.65rem 0.8rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background-color: var(--bg);
+.btn-icon {
+  background: var(--secondary);
   color: var(--text);
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-input:focus,
-select:focus {
-  border-color: var(--primary);
-}
-
-.form-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-
-.task-grid-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.full-span {
-  grid-column: 1 / -1;
-}
-
-.small-label {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 0.35rem;
-}
-
-/* ==========================================
-   6. BEBAN MENTAL, PANIC BOX, TIMER & SIMULATOR
-   ========================================== */
-.meter-bar {
-  height: 16px;
-  background-color: var(--bg);
-  border-radius: 99px;
-  overflow: hidden;
-  margin: 0.85rem 0;
-  border: 1px solid var(--border);
-}
-
-.meter-fill {
-  height: 100%;
-  background-color: var(--success);
-  transition: width 0.4s ease, background-color 0.4s ease;
-}
-
-.meter-stats {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.panic-box {
-  margin-top: 1rem;
-  padding: 1rem;
-  background-color: rgba(239, 68, 68, 0.12);
-  border: 1px solid var(--danger);
-  border-radius: 10px;
-  font-size: 0.88rem;
-  line-height: 1.6;
-}
-
-.timer-display {
-  font-size: 3rem;
-  font-weight: 800;
-  text-align: center;
-  margin: 0.75rem 0;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 2px;
-}
-
-.timer-controls {
-  display: flex;
-  gap: 0.5rem;
+  border: none;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.timer-controls input {
-  width: 85px;
-  text-align: center;
-  font-weight: 700;
-}
-
-.silent-toggle {
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.silent-toggle input {
-  width: auto;
-  margin-right: 0.4rem;
-  vertical-align: middle;
-}
-
-.slider-group {
-  margin: 1rem 0;
-}
-
-/* ==========================================
-   7. DAFTAR TUGAS & REVERSE PLANNER ITEMS
-   ========================================== */
-.task-list,
-.impact-list {
+.form-group {
+  margin-bottom: 12px;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 0.85rem;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type="text"], input[type="number"], input[type="datetime-local"], select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.form-row-mobile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .form-row-mobile { grid-template-columns: 1fr; }
+}
+
+.dashboard-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .dashboard-actions-grid { grid-template-columns: 1fr; }
+}
+
+.dashboard-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .dashboard-split { grid-template-columns: 1fr; }
+}
+
+.badge, .badge-soft {
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+.badge-soft {
+  background: rgba(99, 102, 241, 0.25);
+  color: var(--text);
+}
+
+.slack-pill, .subject-pill, .grade-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.16);
+  color: var(--primary);
+}
+
+.slack-safe { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+.slack-danger { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alert-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.alert-card.urgent {
+  border-left: 4px solid var(--danger);
+}
+
+.alert-msg {
+  font-size: 0.86rem;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.assignments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
 }
 
 .task-item {
-  padding: 1rem 1.15rem;
-  border-radius: 10px;
-  background-color: var(--bg);
+  background: var(--bg);
   border: 1px solid var(--border);
-  border-left: 5px solid var(--primary);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-}
-
-.task-item.critical {
-  border-left-color: var(--danger);
-}
-
-.task-meta {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-top: 0.3rem;
-}
-
-.task-actions {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-/* ==========================================
-   8. NOTIFIKASI TOAST & RESPONSIF HP
-   ========================================== */
-.toast {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  max-width: 380px;
-  background-color: var(--danger);
-  color: #ffffff;
-  padding: 1rem 1.2rem;
   border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  z-index: 999;
-  font-size: 0.9rem;
-  font-weight: 600;
-  animation: slideUp 0.3s ease;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-@keyframes slideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+.progress-wrap {
+  height: 6px;
+  background: var(--secondary);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 4px 0 6px;
 }
 
-@media (max-width: 768px) {
-  .app-layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding: 1rem;
-  }
-
-  .sidebar-brand {
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .sidebar-menu {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-  }
-
-  .menu-item {
-    white-space: nowrap;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.82rem;
-  }
-
-  .sidebar-footer {
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding-top: 0.75rem;
-  }
-
-  .sidebar-footer .btn {
-    flex: 1 1 auto;
-    font-size: 0.8rem;
-  }
-
-  .main-content {
-    padding: 1rem;
-  }
-
-  .chapter-row {
-    grid-template-columns: 1fr !important;
-  }
+.progress-fill {
+  height: 100%;
+  background: var(--success);
 }
+
+.subtask-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.subtask-row.done span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap
