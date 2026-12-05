@@ -38,8 +38,6 @@ function showToast(msg) {
   }, 2800);
 }
 
-
-
 /* PENGHUBUNG KONTROL HTML KE FUNGSI JAVASCRIPT */
 function bindUIEvents() {
   const on = (id, event, handler) => {
@@ -134,7 +132,6 @@ async function installPWA() {
   await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
 }
-
 
 function initTheme() {
   const saved = localStorage.getItem('domifect_theme') || 'dark';
@@ -557,51 +554,6 @@ function handleImportData(file) {
   reader.readAsText(file);
 }
 
-const terrorMatrix = {
-  killer: {
-    openers: ["Perhatian penuh untukmu!", "Peringatan keras dari {teacher}!", "Kesabaran {teacher} sudah di batas akhir!"],
-    cores: ["Tugas '{title}' mapel {subject} masih kosong melompong tanpa progres.", "Nilai rapor {subject}-mu berada di ujung tanduk karena mengabaikan '{title}'."],
-    closers: ["Kerjakan sekarang atau terima nilai nol bulat!", "Buka buku dan laptopmu detik ini juga!"]
-  },
-  sarcastic: {
-    openers: ["Wah, luar biasa sekali santainya...", "Selamat menikmati waktu rebahanmu ya..."],
-    cores: ["Tugas '{title}' dari {teacher} pasti bisa selesai sendiri lewat kekuatan pikiran.", "{teacher} sudah menyiapkan formulir remidi edisi spesial untuk {subject}."],
-    closers: ["Mau lanjut santai atau mulai kerja sekarang?", "Mulai cicil sekarang sebelum waktu habis!"]
-  },
-  disciplined: {
-    openers: ["Alarm kedisiplinan berbunyi!", "Waktu berjalan presisi tanpa kompromi!"],
-    cores: ["{teacher} menghitung setiap detik keterlambatan pada pengerjaan '{title}'.", "Menunda '{title}' akan memicu efek domino ke seluruh target belajarmu."],
-    closers: ["Eksekusi sesuai jadwal detik ini juga!", "Jaga stabilitas jadwalmu tetap 100%!"]
-  },
-  friendly: {
-    openers: ["Halo, semangat ya hari ini!", "Sedikit pengingat hangat untukmu..."],
-    cores: ["{teacher} menantikan hasil terbaikmu pada tugas '{title}' ({subject}).", "Jangan sampai tugas '{title}' menumpuk dan membuatmu stres."],
-    closers: ["Yuk mulai kerjakan sekarang, kamu pasti bisa!", "Buat {teacher} bangga dengan hasil kerjamu!"]
-  },
-  vocational: {
-    openers: ["Perhatian standar bengkel & lab!", "Peringatan SOP praktik kejuruan!"],
-    cores: ["Laporan '{title}' pada kompetensi {subject} belum tuntas.", "Di dunia industri, keterlambatan '{title}' berarti gagal memenuhi SOP."],
-    closers: ["Eksekusi sesuai prosedur sekarang juga!", "Buktikan kompetensi kejuruanmu di depan {teacher}!"]
-  },
-  silentkiller: {
-    openers: ["Hening bukan berarti aman...", "Waspadai ketenangan {teacher}..."],
-    cores: ["{teacher} jarang menegur, tapi status '{title}' milikmu sudah ditandai.", "Tanpa peringatan ulang, nilai {subject} untuk '{title}' bisa dikosongkan."],
-    closers: ["Segera amankan posisimu sebelum terlambat!", "Kumpulkan '{title}' sebelum namamu dicoret!"]
-  },
-  motivator: {
-    openers: ["Bangkit dan tatap masa depanmu!", "Mental juara ditempa dari hal-hal kecil!"],
-    cores: ["Menyelesaikan '{title}' ({subject}) adalah latihan nyata menghadapi tantangan.", "{teacher} ingin melihatmu tumbuh menjadi lulusan berintegritas."],
-    closers: ["Ambil kendali atas waktumu dan mulai sekarang!", "Tuntaskan '{title}' dengan kualitas terbaikmu!"]
-  },
-  custom: {
-    openers: ["Peringatan khusus dari {teacher}!", "Ingat kata-kata {teacher}!"],
-    cores: ["\"{customText}\" — Terkait tugas '{title}' ({subject})."],
-    closers: ["Segera buka dan kerjakan sekarang!"]
-  }
-};
-
-// 50 pesan tambahan untuk setiap karakter guru: 10 pembuka x 5 inti.
-// Gaya pesan tetap jenaka dan suportif, bukan ancaman atau penghinaan.
 const extraTerrorBank = {
   killer: [
     "🚨 Panggilan darurat dari {teacher}! Tugas '{title}' mapel {subject} masih kosong. Segera selesaikan sebelum nilai rapormu nol! Ayo kerjakan sekarang!",
@@ -653,7 +605,7 @@ const extraTerrorBank = {
     "Status merah untukmu dari {teacher}! Tugas '{title}' ({subject}) harus segera diselesaikan hari ini. Biar tidak panik di akhir.",
     "Status merah untukmu dari {teacher}! Tugas '{title}' ({subject}) harus segera diselesaikan hari ini. Amankan nilaimu.",
     "Status merah untukmu dari {teacher}! Tugas '{title}' ({subject}) harus segera diselesaikan hari ini. Fokus 15 menit saja.",
-    "Status merah untukmu dari {teacher}! Tugas '{title}' ({subject}) harus segera diselesaikan hari ini. Pasti beres!",
+    "Status merah untukmu dari {teacher}! Tugas '{title}' ({subject}) harus segera diselesaikan hari ini. Pasti beres!"
   ],
   sarcastic: [
     "Wah, tugas '{title}' dari {teacher} sepertinya lagi asyik liburan. Kapan mau disentuh? Ayo kerjakan sekarang!",
@@ -705,7 +657,7 @@ const extraTerrorBank = {
     "Santai banget kelihatannya, padahal '{title}' ({subject}) tinggal hitungan jam. Biar tidak panik di akhir.",
     "Santai banget kelihatannya, padahal '{title}' ({subject}) tinggal hitungan jam. Amankan nilaimu.",
     "Santai banget kelihatannya, padahal '{title}' ({subject}) tinggal hitungan jam. Fokus 15 menit saja.",
-    "Santai banget kelihatannya, padahal '{title}' ({subject}) tinggal hitungan jam. Pasti beres!",
+    "Santai banget kelihatannya, padahal '{title}' ({subject}) tinggal hitungan jam. Pasti beres!"
   ],
   disciplined: [
     "⏱️ Target waktu presisi: '{title}' ({subject}) harus selesai sesuai jadwal dari {teacher}. Ayo kerjakan sekarang!",
@@ -757,7 +709,7 @@ const extraTerrorBank = {
     "Jadwal harian terganggu karena '{title}' ({subject}) belum tuntas. Biar tidak panik di akhir.",
     "Jadwal harian terganggu karena '{title}' ({subject}) belum tuntas. Amankan nilaimu.",
     "Jadwal harian terganggu karena '{title}' ({subject}) belum tuntas. Fokus 15 menit saja.",
-    "Jadwal harian terganggu karena '{title}' ({subject}) belum tuntas. Pasti beres!",
+    "Jadwal harian terganggu karena '{title}' ({subject}) belum tuntas. Pasti beres!"
   ],
   friendly: [
     "Hai! Pesan ramah dari {teacher}: yuk cicil '{title}' ({subject}) pelan-pelan. Ayo kerjakan sekarang!",
@@ -809,7 +761,7 @@ const extraTerrorBank = {
     "Yuk luangkan 15 menit buat '{title}' ({subject}) supaya nanti lebih tenang. Biar tidak panik di akhir.",
     "Yuk luangkan 15 menit buat '{title}' ({subject}) supaya nanti lebih tenang. Amankan nilaimu.",
     "Yuk luangkan 15 menit buat '{title}' ({subject}) supaya nanti lebih tenang. Fokus 15 menit saja.",
-    "Yuk luangkan 15 menit buat '{title}' ({subject}) supaya nanti lebih tenang. Pasti beres!",
+    "Yuk luangkan 15 menit buat '{title}' ({subject}) supaya nanti lebih tenang. Pasti beres!"
   ],
   vocational: [
     "🧰 Standar SOP bengkel: '{title}' ({subject}) belum lolos uji oleh {teacher}. Ayo kerjakan sekarang!",
@@ -861,7 +813,7 @@ const extraTerrorBank = {
     "Dunia kerja menuntut ketepatan '{title}' ({subject}). Segera selesaikan! Biar tidak panik di akhir.",
     "Dunia kerja menuntut ketepatan '{title}' ({subject}). Segera selesaikan! Amankan nilaimu.",
     "Dunia kerja menuntut ketepatan '{title}' ({subject}). Segera selesaikan! Fokus 15 menit saja.",
-    "Dunia kerja menuntut ketepatan '{title}' ({subject}). Segera selesaikan! Pasti beres!",
+    "Dunia kerja menuntut ketepatan '{title}' ({subject}). Segera selesaikan! Pasti beres!"
   ],
   silentkiller: [
     "...Pemberitahuan senyap dari {teacher}: '{title}' ({subject}) dicatat. Ayo kerjakan sekarang!",
@@ -913,7 +865,7 @@ const extraTerrorBank = {
     "Pembaruan sunyi dari sistem: tugas '{title}' ({subject}) mendekati deadline. Biar tidak panik di akhir.",
     "Pembaruan sunyi dari sistem: tugas '{title}' ({subject}) mendekati deadline. Amankan nilaimu.",
     "Pembaruan sunyi dari sistem: tugas '{title}' ({subject}) mendekati deadline. Fokus 15 menit saja.",
-    "Pembaruan sunyi dari sistem: tugas '{title}' ({subject}) mendekati deadline. Pasti beres!",
+    "Pembaruan sunyi dari sistem: tugas '{title}' ({subject}) mendekati deadline. Pasti beres!"
   ],
   motivator: [
     "🏆 Bangkitlah! '{title}' ({subject}) adalah batu loncatan kesuksesanmu dari {teacher}. Ayo kerjakan sekarang!",
@@ -965,7 +917,7 @@ const extraTerrorBank = {
     "Inspirasi dari {teacher}: taklukkan '{title}' ({subject}) hari ini juga! Biar tidak panik di akhir.",
     "Inspirasi dari {teacher}: taklukkan '{title}' ({subject}) hari ini juga! Amankan nilaimu.",
     "Inspirasi dari {teacher}: taklukkan '{title}' ({subject}) hari ini juga! Fokus 15 menit saja.",
-    "Inspirasi dari {teacher}: taklukkan '{title}' ({subject}) hari ini juga! Pasti beres!",
+    "Inspirasi dari {teacher}: taklukkan '{title}' ({subject}) hari ini juga! Pasti beres!"
   ],
   custom: [
     "📣 Pesan khusus {teacher}: '{customText}' untuk tugas '{title}' ({subject}). Ayo kerjakan sekarang!",
@@ -1017,10 +969,9 @@ const extraTerrorBank = {
     "Pesan yang kamu buat: '{customText}' pada mapel {subject}. Biar tidak panik di akhir.",
     "Pesan yang kamu buat: '{customText}' pada mapel {subject}. Amankan nilaimu.",
     "Pesan yang kamu buat: '{customText}' pada mapel {subject}. Fokus 15 menit saja.",
-    "Pesan yang kamu buat: '{customText}' pada mapel {subject}. Pasti beres!",
-  ],
+    "Pesan yang kamu buat: '{customText}' pada mapel {subject}. Pasti beres!"
+  ]
 };
-
 
 function generateTerrorMessage(task) {
   const persona = task.persona || 'killer';
@@ -1033,6 +984,7 @@ function generateTerrorMessage(task) {
     .replace(/\{subject\}/g, task.subject || 'mata pelajaran')
     .replace(/\{customText\}/g, customVal);
 }
+
 function calculateSlack(task) {
   if (!task || !task.deadline) return 0;
   const deadlineTime = new Date(task.deadline).getTime();
@@ -1134,9 +1086,9 @@ function syncTasksToServiceWorker() {
 
 function getDynamicIntervalMs(diffHours) {
   if (diffHours <= 2) {
-    return 30 * 1000; // Mendekati deadline (<= 2 jam): muncul tiap 30 detik
+    return 30 * 1000;
   } else {
-    return 60 * 1000; // Masih lama (> 2 jam): muncul tiap 1 menit
+    return 60 * 1000;
   }
 }
 
@@ -1180,7 +1132,7 @@ function requestNotificationPermission() {
   Notification.requestPermission().then(function(p) {
     updateNotifStatusBadge();
     syncTasksToServiceWorker();
-    showToast(p === 'granted' ? '✅ Izin notifikasi aktif (kritis: 30s, normal: 1m).' : '⚠️ Izin notifikasi belum diberikan');
+    showToast(p === 'granted' ? '✅ Izin notifikasi aktif.' : '⚠️ Izin notifikasi belum diberikan');
   }).catch(function() { showToast('Tidak dapat meminta izin notifikasi.'); });
 }
 
@@ -1200,7 +1152,7 @@ function checkDueTasksAndNotify() {
 
 function startWatchdog() {
   checkDueTasksAndNotify();
-  setInterval(checkDueTasksAndNotify, 30000); // detak watchdog tiap 30 detik agar sigap
+  setInterval(checkDueTasksAndNotify, 30000);
   document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible') {
       checkDueTasksAndNotify();
@@ -1668,7 +1620,6 @@ if (document.readyState === 'loading') {
   initApp();
 }
 
-
 /* ==========================================================================
    MODUL TAMBAHAN: GENERATOR JADWAL BELAJAR MUNDUR (REVERSE STUDY PLANNER)
    ========================================================================== */
@@ -1798,7 +1749,6 @@ function handleGenerateReversePlan() {
     return;
   }
 
-  // Susun slot hari mulai hari ini sampai H-1 ujian
   const timeline = [];
   const activeStudySlots = [];
   let streakStudy = 0;
@@ -1838,7 +1788,6 @@ function handleGenerateReversePlan() {
     }
   }
 
-  // Pecah bab berdasarkan bobot kesulitan secara proporsional
   const weightedUnits = [];
   chapters.forEach(function(ch) {
     const diffLabel = ch.weight === 3 ? 'Sulit' : (ch.weight === 2 ? 'Sedang' : 'Mudah');
@@ -1901,7 +1850,7 @@ function renderReversePlanner() {
       ? '<span class="slack-pill slack-safe">Istirahat</span>'
       : (item.synced
           ? '<span class="slack-pill slack-safe">✅ Sudah di Tugas</span>'
-          : '<button type="button" class="btn btn-sm btn-primary" onclick="window.uiSyncSingleReverseDay('' + item.id + '')">➕ Jadikan Tugas</button>');
+          : '<button type="button" class="btn btn-sm btn-primary" onclick="window.uiSyncSingleReverseDay(\'' + item.id + '\')">➕ Jadikan Tugas</button>');
 
     return '<div class="alert-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-left:4px solid ' + (isRest ? 'var(--success)' : 'var(--primary)') + ';">' +
       '<div style="flex:1; min-width:200px;">' +
@@ -1947,8 +1896,8 @@ window.uiSyncSingleReverseDay = function(dayId) {
   createDomifectTaskFromReverse(currentReversePlan.examName, dayItem, currentReversePlan.dailyHours);
   dayItem.synced = true;
   localStorage.setItem(REVERSE_PLAN_KEY, JSON.stringify(currentReversePlan));
-  saveTasks();
   renderReversePlanner();
+  saveTasks();
   renderAll();
   showToast('📥 Target belajar H-' + dayItem.hMinus + ' ditambahkan ke Tugas Aktif!');
 };
